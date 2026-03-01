@@ -7,13 +7,13 @@ Ingest a directory of any file type into a local vector store. Query with natura
 ## Install
 
 ```bash
-pip install zrag
+pip install zerag
 ```
 
 For PDF support:
 
 ```bash
-pip install "zrag[pdf]"
+pip install "zerag[pdf]"
 ```
 
 ## Quick Start
