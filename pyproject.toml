@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "zrag"
+version = "0.1.0"
+description = "Tiny RAG with implicit knowledge graph, powered by zvec"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10,<3.13"
+authors = [
+    { name = "Wayy Research", email = "dev@wayy.io" },
+]
+keywords = ["rag", "vector-search", "knowledge-graph", "embeddings", "zvec"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Indexing",
+]
+dependencies = [
+    "zvec>=0.2.0",
+    "click",
+    "sentence-transformers",
+]
+
+[project.optional-dependencies]
+pdf = ["pymupdf"]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "pymupdf",
+]
+
+[project.urls]
+Homepage = "https://github.com/Wayy-Research/zrag"
+Repository = "https://github.com/Wayy-Research/zrag"
+Issues = "https://github.com/Wayy-Research/zrag/issues"
+
+[project.scripts]
+zrag = "zrag.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zrag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.mypy]
+strict = true
